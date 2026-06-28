@@ -3,7 +3,9 @@ package main
 /*import (
 	"nik-ai-postal/backend/internal/models"
 )//added by me just*/
-
+import (
+    "nik-ai-postal/backend/internal/handlers"
+)
 import (
 
     "nik-ai-postal/backend/internal/config"
@@ -36,7 +38,7 @@ log.Println("DB User:", config.AppConfig.DBUser)
 			"status":  "Server is running",
 		})
 	})
-
+router.POST("/api/v1/auth/register", handlers.Register)
 	// Start server
 	router.Run(":"+config.AppConfig.AppPort)
 }
