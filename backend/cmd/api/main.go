@@ -1,5 +1,9 @@
 package main
 
+/*import (
+	"nik-ai-postal/backend/internal/models"
+)//added by me just*/
+
 import (
 
     "nik-ai-postal/backend/internal/config"
@@ -21,6 +25,7 @@ func main() {
 log.Println("DB Name:", config.AppConfig.DBName)
 log.Println("DB User:", config.AppConfig.DBUser)
 	database.Connect()
+	database.Migrate()
 	// Create a Gin router
 	router := gin.Default()
 

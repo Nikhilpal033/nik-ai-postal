@@ -9,7 +9,7 @@ services:
 
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: nikpostgres123
+      POSTGRES_PASSWORD: Pokemon@123
       POSTGRES_DB: nik_ai_postal
 
     ports:
