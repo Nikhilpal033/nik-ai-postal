@@ -9,6 +9,7 @@ import (
 func Migrate() {
 	err := DB.AutoMigrate(
 		&models.User{},
+		&models.Parcel{},
 	)
 
 	if err != nil {
@@ -17,6 +18,7 @@ func Migrate() {
 
 	log.Println("✅ Database migrated successfully")
 }
+
 /*package database       v1
 
 import (

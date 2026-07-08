@@ -1,0 +1,14 @@
+# Environment files
+.env
+**/.env
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

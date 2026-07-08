@@ -8,6 +8,7 @@ import (
 	"nik-ai-postal/backend/internal/dto"
 	"nik-ai-postal/backend/internal/models"
 	"nik-ai-postal/backend/internal/repository"
+	"nik-ai-postal/backend/internal/utils"
 )
 
 func Register(req dto.RegisterRequest) error {
@@ -40,4 +41,37 @@ func Register(req dto.RegisterRequest) error {
 
 	// Save to database
 	return repository.CreateUser(&user)
+}
+func Login(req dto.LoginRequest) (string, error) {
+
+	user, err := repository.FindUserByEmail(req.Email)
+
+	if err != nil {
+		return "", err
+	}
+
+	if user == nil {
+		return "", errors.New("invalid email or password")
+	}
+
+	err = bcrypt.CompareHashAndPassword(
+		[]byte(user.PasswordHash),
+		[]byte(req.Password),
+	)
+
+	if err != nil {
+		return "", errors.New("invalid email or password")
+	}
+
+	token, err := utils.GenerateToken(
+		user.ID,
+		user.Email,
+		user.Role,
+	)
+
+	if err != nil {
+		return "", err
+	}
+
+	return token, nil
 }

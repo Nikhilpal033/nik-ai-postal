@@ -32,18 +32,22 @@ func LoadConfig() {
 	}
 
 	AppConfig = Config{
-		AppName:      getEnv("APP_NAME", "Nik AI Postal"),
-		AppEnv:       getEnv("APP_ENV", "development"),
-		AppPort:      getEnv("APP_PORT", "8080"),
+		AppName: getEnv("APP_NAME", "Nik AI Postal"),
+		AppEnv:  getEnv("APP_ENV", "development"),
+		AppPort: getEnv("APP_PORT", "8080"),
 
-		DBHost:       getEnv("DB_HOST", "localhost"),
-		DBPort:       getEnv("DB_PORT", "5432"),
-		DBUser:       getEnv("DB_USER", "postgres"),
-		DBPassword:   getEnv("DB_PASSWORD", ""),
-		DBName:       getEnv("DB_NAME", "nik_ai_postal"),
+		DBHost:     getEnv("DB_HOST", "localhost"),
+		DBPort:     getEnv("DB_PORT", "5432"),
+		DBUser:     getEnv("DB_USER", "postgres"),
+		DBPassword: getEnv("DB_PASSWORD", ""),
+		DBName:     getEnv("DB_NAME", "nik_ai_postal"),
 
-		JWTSecret:    getEnv("JWT_SECRET", ""),
+		JWTSecret: getEnv("JWT_SECRET", ""),
 
 		GeminiAPIKey: getEnv("GEMINI_API_KEY", ""),
-	}
+	} /*
+		log.Println("===================================")
+		log.Println("Gemini Key Loaded:", AppConfig.GeminiAPIKey != "")
+		log.Println("===================================")
+	*/
 }

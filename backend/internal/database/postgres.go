@@ -33,6 +33,7 @@ func Connect() {
 
 	log.Println("✅ Connected to PostgreSQL")
 }
+
 /*
 func Connect() {
 	dsn := fmt.Sprintf(
