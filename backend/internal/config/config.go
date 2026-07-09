@@ -16,6 +16,7 @@ type Config struct {
 	DBUser     string
 	DBPassword string
 	DBName     string
+	DatabaseURL string
 
 	JWTSecret string
 
@@ -41,6 +42,7 @@ func LoadConfig() {
 		DBUser:     getEnv("DB_USER", "postgres"),
 		DBPassword: getEnv("DB_PASSWORD", ""),
 		DBName:     getEnv("DB_NAME", "nik_ai_postal"),
+		DatabaseURL: getEnv("DATABASE_URL", ""),
 
 		JWTSecret: getEnv("JWT_SECRET", ""),
 

@@ -13,6 +13,27 @@ import (
 var DB *gorm.DB
 
 func Connect() {
+
+	// Production (Neon / Render)
+	if config.AppConfig.DatabaseURL != "" {
+
+		db, err := gorm.Open(
+			postgres.Open(config.AppConfig.DatabaseURL),
+			&gorm.Config{},
+		)
+
+		if err != nil {
+			log.Fatal("❌ Failed to connect to PostgreSQL:", err)
+		}
+
+		DB = db
+
+		log.Println("✅ Connected to Neon PostgreSQL")
+
+		return
+	}
+
+	// Local Development (Docker)
 	dsn := fmt.Sprintf(
 		"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
 		config.AppConfig.DBHost,
@@ -22,8 +43,10 @@ func Connect() {
 		config.AppConfig.DBName,
 	)
 
-	log.Println("DSN:", dsn)
-	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	db, err := gorm.Open(
+		postgres.Open(dsn),
+		&gorm.Config{},
+	)
 
 	if err != nil {
 		log.Fatal("❌ Failed to connect to PostgreSQL:", err)
@@ -31,7 +54,7 @@ func Connect() {
 
 	DB = db
 
-	log.Println("✅ Connected to PostgreSQL")
+	log.Println("✅ Connected to Local PostgreSQL")
 }
 
 /*

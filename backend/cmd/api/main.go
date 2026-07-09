@@ -149,5 +149,6 @@ func main() {
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	// Start server
 	//router.Run(":" + config.AppConfig.AppPort)
-	router.Run(":8081")
+	//router.Run(":8081")
+	log.Fatal(router.Run(":" + config.AppConfig.AppPort))
 }
