@@ -1,10 +1,8 @@
-import axios from "axios";
-
-const API = "http://localhost:8081/api/v1/ai";
+import api from "../api/axios";
 
 export async function generateAISummary(token) {
-  const response = await axios.post(
-    `${API}/summary`,
+  const response = await api.post(
+    "/ai/summary",
     {},
     {
       headers: {
