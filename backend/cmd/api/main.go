@@ -98,7 +98,7 @@ func main() {
 	aiRoutes := router.Group("/api/v1/ai")
 	aiRoutes.Use(
 		middleware.JWTAuth(),
-		middleware.AdminOnly(),
+		//middleware.AdminOnly(),
 	)
 
 	{
