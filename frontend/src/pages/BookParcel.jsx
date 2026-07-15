@@ -33,46 +33,44 @@ function BookParcel() {
         : value,
   });
 };
-console.log("✅ Submit clicked");
-console.log("Form:", form);
-console.log("Token:", token);
+
 
   const handleSubmit = async (e) => {
   e.preventDefault();
 
-  alert("Submit clicked");
-
   setLoading(true);
+  setMessage("");
+  setError("");
 
-    setMessage("");
-    setError("");
+  try {
+    const response = await bookParcel(form, token);
 
-    try {
-      const response = await bookParcel(form, token);
+    setMessage(
+      `✅ Parcel booked successfully! Tracking Number: ${response.trackingNumber}`
+    );
 
-      setMessage(
-        `✅ Parcel booked successfully! Tracking Number: ${response.trackingNumber}`
-      );
+    setForm({
+      articleType: "Speed Post",
+      senderName: "",
+      senderMobile: "",
+      receiverName: "",
+      receiverMobile: "",
+      sourcePIN: "",
+      destinationPIN: "",
+      weightGrams: "",
+      amount: "",
+    });
 
-      setForm({
-        articleType: "Speed Post",
-        senderName: "",
-        senderMobile: "",
-        receiverName: "",
-        receiverMobile: "",
-        sourcePIN: "",
-        destinationPIN: "",
-        weightGrams: "",
-        amount: "",
-      });
-    } catch (err) {
-  console.log("Full error:", err);
-  console.log("Response:", err.response);
-  console.log("Response data:", err.response?.data);
+  } catch (err) {
+    console.log("Full error:", err);
+    console.log("Response:", err.response);
 
-  setError(err.response?.data?.message || err.message);
-}
-  };
+    setError(err.response?.data?.message || err.message);
+
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <DashboardLayout>
