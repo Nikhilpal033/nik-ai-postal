@@ -82,9 +82,9 @@ if (!validateForm()) {
 
 setLoading(true);
 
-  setLoading(true);
+  
   setMessage("");
-  setError("");
+
 
   try {
     const response = await bookParcel(form, token);
