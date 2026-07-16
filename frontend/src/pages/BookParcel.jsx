@@ -20,7 +20,7 @@ function BookParcel() {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
   const { name, value, type } = e.target;
@@ -35,8 +35,49 @@ function BookParcel() {
 };
 
 
+const validateForm = () => {
+  const newErrors = {};
+
+  if (!/^\d{10}$/.test(form.senderMobile)) {
+    newErrors.senderMobile = "Sender mobile must be exactly 10 digits.";
+  }
+
+  if (!/^\d{10}$/.test(form.receiverMobile)) {
+    newErrors.receiverMobile = "Receiver mobile must be exactly 10 digits.";
+  }
+
+  if (!/^\d{6}$/.test(form.sourcePIN)) {
+    newErrors.sourcePIN = "Source PIN must be exactly 6 digits.";
+  }
+
+  if (!/^\d{6}$/.test(form.destinationPIN)) {
+    newErrors.destinationPIN = "Destination PIN must be exactly 6 digits.";
+  }
+
+  if (Number(form.weightGrams) <= 0) {
+    newErrors.weightGrams = "Weight must be greater than zero.";
+  }
+
+  if (Number(form.amount) <= 0) {
+    newErrors.amount = "Amount must be greater than zero.";
+  }
+
+  setErrors(newErrors);
+
+  return Object.keys(newErrors).length === 0;
+};
+
   const handleSubmit = async (e) => {
   e.preventDefault();
+
+  setMessage("");
+setErrors({});
+
+if (!validateForm()) {
+  return;
+}
+
+setLoading(true);
 
   setLoading(true);
   setMessage("");
@@ -119,14 +160,24 @@ function BookParcel() {
               required
             />
 
-            <input
-              name="senderMobile"
-              placeholder="Sender Mobile"
-              value={form.senderMobile}
-              onChange={handleChange}
-              className="border rounded-lg p-3"
-              required
-            />
+            <>
+  <input
+    name="senderMobile"
+    placeholder="Sender Mobile"
+    value={form.senderMobile}
+    onChange={handleChange}
+    className={`border rounded-lg p-3 ${
+      errors.senderMobile ? "border-red-500" : ""
+    }`}
+    required
+  />
+
+  {errors.senderMobile && (
+    <p className="text-red-500 text-sm mt-1">
+      {errors.senderMobile}
+    </p>
+  )}
+</>
 
           </div>
 
@@ -147,14 +198,24 @@ function BookParcel() {
               required
             />
 
-            <input
-              name="receiverMobile"
-              placeholder="Receiver Mobile"
-              value={form.receiverMobile}
-              onChange={handleChange}
-              className="border rounded-lg p-3"
-              required
-            />
+           <>
+  <input
+    name="receiverMobile"
+    placeholder="Receiver Mobile"
+    value={form.receiverMobile}
+    onChange={handleChange}
+    className={`border rounded-lg p-3 ${
+      errors.receiverMobile ? "border-red-500" : ""
+    }`}
+    required
+  />
+
+  {errors.receiverMobile && (
+    <p className="text-red-500 text-sm mt-1">
+      {errors.receiverMobile}
+    </p>
+  )}
+</>
 
           </div>
 
@@ -165,44 +226,82 @@ function BookParcel() {
           </h2>
 
           <div className="grid md:grid-cols-2 gap-4">
+<>
+  <input
+    name="sourcePIN"
+    placeholder="Source PIN"
+    value={form.sourcePIN}
+    onChange={handleChange}
+    className={`border rounded-lg p-3 ${
+      errors.sourcePIN ? "border-red-500" : ""
+    }`}
+    required
+  />
 
-            <input
-              name="sourcePIN"
-              placeholder="Source PIN"
-              value={form.sourcePIN}
-              onChange={handleChange}
-              className="border rounded-lg p-3"
-              required
-            />
+  {errors.sourcePIN && (
+    <p className="text-red-500 text-sm mt-1">
+      {errors.sourcePIN}
+    </p>
+  )}
+</>
 
-            <input
-              name="destinationPIN"
-              placeholder="Destination PIN"
-              value={form.destinationPIN}
-              onChange={handleChange}
-              className="border rounded-lg p-3"
-              required
-            />
+            <>
+  <input
+    name="destinationPIN"
+    placeholder="Destination PIN"
+    value={form.destinationPIN}
+    onChange={handleChange}
+    className={`border rounded-lg p-3 ${
+      errors.destinationPIN ? "border-red-500" : ""
+    }`}
+    required
+  />
 
-            <input
-              name="weightGrams"
-              type="number"
-              placeholder="Weight (grams)"
-              value={form.weightGrams}
-              onChange={handleChange}
-              className="border rounded-lg p-3"
-              required
-            />
+  {errors.destinationPIN && (
+    <p className="text-red-500 text-sm mt-1">
+      {errors.destinationPIN}
+    </p>
+  )}
+</>
+           <>
+  <input
+    name="weightGrams"
+    type="number"
+    placeholder="Weight (grams)"
+    value={form.weightGrams}
+    onChange={handleChange}
+    className={`border rounded-lg p-3 ${
+      errors.weightGrams ? "border-red-500" : ""
+    }`}
+    required
+  />
 
-            <input
-              name="amount"
-              type="number"
-              placeholder="Amount (₹)"
-              value={form.amount}
-              onChange={handleChange}
-              className="border rounded-lg p-3"
-              required
-            />
+  {errors.weightGrams && (
+    <p className="text-red-500 text-sm mt-1">
+      {errors.weightGrams}
+    </p>
+  )}
+</>
+
+           <>
+  <input
+    name="amount"
+    type="number"
+    placeholder="Amount (₹)"
+    value={form.amount}
+    onChange={handleChange}
+    className={`border rounded-lg p-3 ${
+      errors.amount ? "border-red-500" : ""
+    }`}
+    required
+  />
+
+  {errors.amount && (
+    <p className="text-red-500 text-sm mt-1">
+      {errors.amount}
+    </p>
+  )}
+</>
 
           </div>
 
