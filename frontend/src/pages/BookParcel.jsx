@@ -164,7 +164,8 @@ setLoading(true);
               required
             />
 
-            <>
+            
+            <div>
   <input
     name="senderMobile"
     placeholder="Sender Mobile"
@@ -181,7 +182,7 @@ setLoading(true);
       {errors.senderMobile}
     </p>
   )}
-</>
+</div>
 
           </div>
 
@@ -202,7 +203,7 @@ setLoading(true);
               required
             />
 
-           <>
+           <div>
   <input
     name="receiverMobile"
     placeholder="Receiver Mobile"
@@ -219,7 +220,7 @@ setLoading(true);
       {errors.receiverMobile}
     </p>
   )}
-</>
+</div>
 
           </div>
 
