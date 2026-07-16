@@ -106,12 +106,13 @@ setLoading(true);
     });
 
   } catch (err) {
-    console.log("Full error:", err);
-    console.log("Response:", err.response);
-
-    setError(err.response?.data?.message || err.message);
-
-  } finally {
+  setErrors((prev) => ({
+    ...prev,
+    general:
+      err.response?.data?.message ||
+      "Failed to book parcel.",
+  }));
+} finally {
     setLoading(false);
   }
 };
@@ -314,11 +315,11 @@ setLoading(true);
             </p>
           )}
 
-          {error && (
-            <p className="mt-6 text-red-600 font-semibold">
-              {error}
-            </p>
-          )}
+       {errors.general && (
+  <p className="mt-6 text-red-600 font-semibold">
+    {errors.general}
+  </p>
+)}
 
           <button
             type="submit"
