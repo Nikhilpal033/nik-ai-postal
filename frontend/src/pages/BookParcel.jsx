@@ -65,6 +65,9 @@ const validateForm = () => {
   setErrors(newErrors);
 
   return Object.keys(newErrors).length === 0;
+
+  console.log("Weight:", form.weightGrams);
+console.log("Amount:", form.amount);
 };
 
   const handleSubmit = async (e) => {
