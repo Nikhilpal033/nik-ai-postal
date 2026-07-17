@@ -5,6 +5,11 @@ function Sidebar() {
   const location = useLocation();
   const { role } = useAuth();
 
+  const roleDisplay = {
+  ADMIN: "Admin",
+  CUSTOMER: "Assistant",
+};
+
   const menu = [
     { name: "Dashboard", path: "/dashboard" },
     { name: "Book Parcel", path: "/book" },
@@ -33,9 +38,9 @@ function Sidebar() {
           Logged in as
         </p>
 
-        <p className="font-semibold">
-          {role}
-        </p>
+     <p className="font-semibold">
+  {roleDisplay[role] || role}
+</p>
       </div>
 
       <nav className="p-4">
