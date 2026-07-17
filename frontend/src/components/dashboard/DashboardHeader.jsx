@@ -3,6 +3,11 @@ import { useAuth } from "../../context/AuthContext";
 function DashboardHeader() {
   const { role } = useAuth();
 
+  const roleDisplay = {
+  ADMIN: "Admin",
+  CUSTOMER: "Assistant",
+};
+
   const today = new Date().toLocaleDateString("en-IN", {
     weekday: "long",
     year: "numeric",
@@ -37,7 +42,7 @@ function DashboardHeader() {
 
         <div className="bg-white text-blue-700 px-5 py-3 rounded-xl font-bold shadow">
 
-          {role}
+        {roleDisplay[role] || role}
 
         </div>
 
